@@ -1,0 +1,10 @@
+# Core (proven-tier checks + notebooks)
+numpy>=1.23
+matplotlib>=3.6
+
+# Empirical-tier templates (uncomment when running the model experiments)
+# torch>=2.0
+# transformers>=4.40
+
+# Dev
+pytest>=7

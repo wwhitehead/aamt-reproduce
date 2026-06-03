@@ -1,0 +1,27 @@
+AAMT · Reproduce
+Copyright (c) 2026 Weslyn Whitehead Jr. / AsAManThinks Research
+All rights reserved.
+
+Patent pending: USPTO #64/040,504, #64/040,509, #64/040,513
+
+PURPOSE
+  Independent, runnable verification of the claims behind the AAMT
+  Mathematics Visualizer. The "proven" checks are deterministic mathematics
+  and pass on any machine; the "empirical" notebooks are runnable templates
+  for the outcome claims that require a real model/training run.
+
+LICENSING
+  Code:    Business Source License 1.1 (see LICENSE). Commercial/production
+           use requires a license. Contact: weslyn@asamanthinks.com
+  Papers:  Creative Commons Attribution 4.0 (CC BY 4.0), licensed separately.
+
+SCOPE / IP
+  The closed-form WP-series mathematics reproduced here is published math
+  (it also runs in the public demo). The PRODUCTION expert-affinity matrix
+  M(16x9) and other production-specific implementations are patent-pending
+  and are NOT distributed here. Notebook 01 uses a clearly-labeled
+  illustrative affinity matrix so the routing experiment runs end-to-end.
+
+CANONICAL HOME
+  Full visualizer: https://asamanthinks.com/alchemist/visualizer
+  Public demo:     https://huggingface.co/spaces/docwes1/aamt-math-viz-demo
