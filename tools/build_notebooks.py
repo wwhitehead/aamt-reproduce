@@ -9,7 +9,7 @@ import json
 import os
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "notebooks")
-REPO = "asamanthinks/aamt-reproduce"  # update to the real GitHub slug before publishing
+REPO = "wwhitehead/aamt-reproduce"  # update to the real GitHub slug before publishing
 
 
 def md(*lines):

@@ -26,7 +26,7 @@ given as a runnable template, never a pre-baked number.
 ## Quickstart
 
 ```bash
-git clone https://github.com/asamanthinks/aamt-reproduce
+git clone https://github.com/wwhitehead/aamt-reproduce
 cd aamt-reproduce
 pip install -e ".[dev,notebooks]"
 pytest -q                 # runs every VERIFIED-LIVE check
