@@ -1,19 +1,58 @@
 # AAMT · Reproduce
 
-**Independent, runnable verification of the claims behind the [AAMT Mathematics Visualizer](https://asamanthinks.com/alchemist/visualizer).**
+**A language model's router, sampler, and position encoding — replaced with
+closed-form mathematics you can re-derive from scratch instead of opaque
+learned weights. This repo proves the math in 0.5 seconds on your laptop, no
+model download required.**
 
 [![Tests](https://img.shields.io/badge/proven_checks-8%2F8_passing-22c55e)](./tests/test_proven.py)
 [![License: BUSL-1.1](https://img.shields.io/badge/license-BUSL--1.1-C49A26)](./LICENSE)
 [![Demo](https://img.shields.io/badge/live_demo-Hugging_Face-eab308)](https://huggingface.co/spaces/docwes1/aamt-math-viz-demo)
+[![Visualizer](https://img.shields.io/badge/visualizer-asamanthinks.com-6366f1)](https://asamanthinks.com/alchemist/visualizer)
 
-The visualizer wins attention; this repo earns trust. Every "proven" claim is
-re-derived here from scratch in a few lines of NumPy so you don't have to take
-the visuals on faith — and every *outcome* claim that needs a real model is
-given as a runnable template, never a pre-baked number.
+---
+
+## The 30-second version
+
+Modern Mixture-of-Experts routers are **learned**: a trained `Linear(d, n_experts)`
+that's opaque, non-deterministic across re-inits, and burns parameters. AAMT
+replaces it with **VortexGate** — a closed-form projection through a 4-D cognitive
+vector `(T, E, R, A)`. Here's what surprised me when I built it, and what this
+repo lets you check yourself in one command:
+
+- **It's lossless.** The 16-way routing distribution reconstructs the original
+  `(T,E,R,A)` to **3.3e-16** — machine epsilon. Routing throws away *nothing*.
+- **It's 2.25× cheaper.** 8,196 gate params vs. 18,441 for the learned softmax
+  gate at equal width — and the count is exact, not benchmarked.
+- **It's bit-identical deterministic.** Same input → same route, every run. No
+  training seed, no drift.
+- **You don't have to trust the demo.** Every "proven" claim above is re-derived
+  here in a few lines of NumPy and asserted by `pytest`. `8 passed` in under a
+  second, on any machine, no GPU, no model.
+
+```bash
+git clone https://github.com/wwhitehead/aamt-reproduce && cd aamt-reproduce
+pip install -e ".[dev,notebooks]" && pytest -q
+```
+
+```text
+8 passed in 0.50s
+WP-01  max |Σp − 1|        = 4.44e-16          # routing distribution is exact
+WP-01  max recovery error  = 3.33e-16          # lossless: machine epsilon
+WP-01  params 8,196 vs 18,441                  # 2.25× fewer than a learned gate
+WP-10  dr(2^k)             = [1,2,4,8,7,5, …]   # period-6 ✓   {3,6,9} excluded ✓
+WP-02  worst-case retries  = 4 ≤ cap 4          # generation always terminates
+```
+
+Prefer zero setup? Open any notebook in Colab — each one carries a badge in its
+first cell. Start at [`00_start_here.ipynb`](./notebooks/00_start_here.ipynb).
 
 ---
 
 ## Honesty tiers (same as the visualizer)
+
+The whole point of this repo is that I separate what's *proven* from what *needs
+a model run*, and never blur the two:
 
 | | Tier | Meaning |
 |---|------|---------|
@@ -21,25 +60,8 @@ given as a runnable template, never a pre-baked number.
 | ≈ | **SIMULATED** | An in-notebook stochastic simulation. Matches the live demo, but it is **not** a real language model. |
 | ⚐ | **NEEDS MODEL RUN** | An outcome claim requiring a model/training run. We ship a runnable **template**, not a number. |
 
----
-
-## Quickstart
-
-```bash
-git clone https://github.com/wwhitehead/aamt-reproduce
-cd aamt-reproduce
-pip install -e ".[dev,notebooks]"
-pytest -q                 # runs every VERIFIED-LIVE check
-```
-
-Expected output: `8 passed`. Or open any notebook in Colab (badges below) — no local setup.
-
-```text
-WP-01  max |Σp − 1|        = 4.44e-16
-WP-01  max recovery error  = 3.33e-16   (≈ float64 epsilon)
-WP-10  dr(2^k)             = [1, 2, 4, 8, 7, 5, …]   period-6 ✓   {3,6,9} excluded ✓
-WP-02  worst-case retries  = 4 ≤ cap 4  (termination guaranteed)
-```
+If a claim needs a real model to be true, you'll find a runnable template — never
+a pre-baked number you're asked to believe.
 
 ---
 
@@ -50,12 +72,6 @@ WP-02  worst-case retries  = 4 ≤ cap 4  (termination guaranteed)
 | **WP-01** | TERA / VortexGate | [`01_vortexgate_wp01.ipynb`](./notebooks/01_vortexgate_wp01.ipynb) | normalization, lossless recovery, 8,196 vs 18,441 params, simplex preservation | VortexGate vs learned gate quality at equal params |
 | **WP-02** | HeartScale | [`02_heartscale_wp02.ipynb`](./notebooks/02_heartscale_wp02.ipynb) | harmonic-mean safety bias, guaranteed termination | misaligned-token reduction on a real LM |
 | **WP-10** | DR-RoPE | [`03_drrope_wp10.ipynb`](./notebooks/03_drrope_wp10.ipynb) | period-6 cycle, Tesla invariant, angle spectrum | long-context quality vs standard RoPE |
-
-Start at [`00_start_here.ipynb`](./notebooks/00_start_here.ipynb).
-
-> **Open in Colab:** each notebook carries a Colab badge in its first cell.
-> (Update the `REPO` slug in `tools/build_notebooks.py` and re-run it after you
-> create the GitHub repo, so the badges point at the right place.)
 
 ---
 

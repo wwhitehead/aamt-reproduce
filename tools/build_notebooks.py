@@ -9,7 +9,7 @@ import json
 import os
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "notebooks")
-REPO = "wwhitehead/aamt-reproduce"  # update to the real GitHub slug before publishing
+REPO = "wwhitehead/aamt-reproduce"  # GitHub slug for Colab badges + clone URL
 
 
 def md(*lines):
@@ -48,6 +48,7 @@ TIERS = md(
 
 NOTEBOOKS = {
     "00_start_here.ipynb": [
+        colab_badge("00_start_here.ipynb"),
         md("# AAMT · Reproduce", "",
            "Runnable, independent verification of the claims behind the "
            "[AAMT Mathematics Visualizer](https://asamanthinks.com/alchemist/visualizer).",

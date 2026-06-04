@@ -11,7 +11,16 @@ Honesty tiers (mirroring the visualizer):
 Patent pending (USPTO #64/040,504, #64/040,509, #64/040,513).
 """
 
-from . import tera, drrope, hcrs  # noqa: F401
-
 __all__ = ["tera", "drrope", "hcrs"]
 __version__ = "0.1.0"
+
+
+# Lazy submodule access (PEP 562). Keeps `from aamt_reproduce import tera`
+# working while avoiding the eager-import RuntimeWarning when a submodule is
+# run directly, e.g. `python -m aamt_reproduce.tera`.
+def __getattr__(name: str):
+    if name in __all__:
+        import importlib
+
+        return importlib.import_module(f".{name}", __name__)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
